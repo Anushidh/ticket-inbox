@@ -12,6 +12,7 @@ export async function login(
 ): Promise<LoginState> {
   const email = formData.get('email') as string
   const password = formData.get('password') as string
+  const next = (formData.get('next') as string) || '/tickets'
 
   if (!email || !password) {
     return { error: 'Email and password are required.' }
@@ -39,5 +40,7 @@ export async function login(
   const { access_token, refresh_token } = await res.json()
   await saveSession(access_token, refresh_token)
 
-  redirect('/tickets')
+  // Ensure the return URL is relative (never redirect to an external domain).
+  const destination = next.startsWith('/') ? next : '/tickets'
+  redirect(destination)
 }

@@ -1,12 +1,10 @@
 // Shared helpers for talking to the ticket API.
-// Used by server components, server actions, route handlers and client components.
+// Used by server components, server actions, and route handlers.
+// NEVER import this from a client component — use route handlers instead.
 
 import type { TicketStatus } from './types'
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000'
-
-// TODO(auth): temporary token until login exists
-const TOKEN = process.env.NEXT_PUBLIC_API_TOKEN
+export const API_URL = process.env.API_URL ?? 'http://localhost:4000'
 
 export class ApiError extends Error {
   constructor(
@@ -18,12 +16,12 @@ export class ApiError extends Error {
   }
 }
 
-export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
+export async function api<T>(path: string, init: RequestInit = {}, token?: string): Promise<T> {
   const res = await fetch(`${API_URL}${path}`, {
     ...init,
     headers: {
       'content-type': 'application/json',
-      authorization: `Bearer ${TOKEN}`,
+      ...(token ? { authorization: `Bearer ${token}` } : {}),
       ...init.headers,
     },
   })

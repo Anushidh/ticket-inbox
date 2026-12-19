@@ -3,11 +3,14 @@
 import { useActionState } from 'react'
 import { login } from './actions'
 
-export function LoginForm() {
+export function LoginForm({ next }: { next?: string }) {
   const [state, formAction, pending] = useActionState(login, undefined)
 
   return (
     <form action={formAction} style={{ display: 'grid', gap: 16 }}>
+      {/* Carry the return URL through the form submission */}
+      {next && <input type="hidden" name="next" value={next} />}
+
       <div style={{ display: 'grid', gap: 6 }}>
         <label htmlFor="email" style={{ fontSize: 14 }}>Email</label>
         <input
@@ -33,10 +36,7 @@ export function LoginForm() {
       </div>
 
       {state?.error && (
-        <p
-          role="alert"
-          style={{ margin: 0, fontSize: 14, color: '#c0392b' }}
-        >
+        <p role="alert" style={{ margin: 0, fontSize: 14, color: '#c0392b' }}>
           {state.error}
         </p>
       )}

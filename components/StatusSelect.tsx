@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react'
 import { STATUS_OPTIONS } from '@/lib/api'
-import { updateStatus } from '@/app/tickets/actions'
+import { updateStatus } from '@/app/(shell)/tickets/actions'
 import type { TicketStatus } from '@/lib/types'
 
 export function StatusSelect({ id, status }: { id: number; status: TicketStatus }) {
