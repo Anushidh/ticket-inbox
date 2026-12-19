@@ -10,7 +10,7 @@ export default function TicketsPage() {
         <h1>Tickets</h1>
         <SearchBox />
       </div>
-      {/* TODO(Part D): status filter + search driven by the URL (?status=open&q=login) */}
+      {/* TODO(Part C): status filter + search driven by the URL (?status=open&q=login) */}
       <Suspense fallback={<p className="muted">Loading tickets…</p>}>
         <TicketList />
       </Suspense>

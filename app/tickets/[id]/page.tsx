@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { Suspense } from 'react'
 
-// TODO(Part D): ticket detail page.
+// TODO(Part C): ticket detail page.
 // Needs: loading state, error state with retry, 404 for unknown ids,
 // status change with optimistic UI, and related tickets that stream in.
 export default function TicketPage({ params }: { params: Promise<{ id: string }> }) {

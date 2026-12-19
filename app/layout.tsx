@@ -19,7 +19,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <li>
                 <Link href="/tickets">All tickets</Link> <InboxBadge />
               </li>
-              <li><Link href="/stats">Team stats</Link></li>
             </ul>
             <h2>Categories</h2>
             <Suspense fallback={<p className="muted">Loading…</p>}>
