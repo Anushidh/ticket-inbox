@@ -1,8 +1,8 @@
 # Ticket Inbox — Next.js take-home
 
-**Time:** about 2.5 hours. Stop when the time is up; good work on most parts beats rushed work on all of them.
+**Time:** about 2 hours. Stop when the time is up; good work on most parts beats rushed work on all of them.
 
-You're taking over a prototype of a support-ticket inbox (Next.js 16). It talks to an external API that we host for you. It works on the happy path, but it has bugs, no real login and naive caching. Fix it and finish it. In the follow-up interview you'll change your code live and explain it.
+You're taking over a prototype of a support-ticket inbox (Next.js 16). It talks to an external API that we host for you. It works on the happy path, but it has bugs and no real login. Fix it and finish it. In the follow-up interview you'll change your code live and explain it.
 
 ## Setup
 
@@ -41,19 +41,7 @@ Login must work for server rendering, Server Actions and client-side fetches.
 5. The sidebar shows the user's name and a logout button.
 6. Viewers can't change status: hide the control, and handle a forced request cleanly.
 
-## Part C — Caching (35 min)
-
-Measured with `GET <API URL>/__stats` on `npm run build && npm start`.
-
-| # | Scenario | Target |
-| --- | --- | --- |
-| C1 | Sidebar categories | At most 1 API call across 50 page loads by any users |
-| C2 | Current user (`/me`) used in several components | 1 call per page load |
-| C3 | Ticket list and detail | Users only ever see their own team's data. Explain in `WHY.md` whether and how you cache it |
-| C4 | `/stats` page (`/reports/team-stats`, 4 s, API key) | Only the first visit per team waits. Data refreshes in the background about once a minute. Users never see another team's stats |
-| C5 | You change a status | The list and your team's stats show it on your next render |
-
-## Part D — Features (30 min)
+## Part C — Features (30 min)
 
 1. `/tickets` filters and search live in the URL (`?status=open&q=login`): shareable, back button works, search waits for typing to stop. No browser-side data fetching for this.
 2. `/tickets/[id]`: loading state, error state with a working retry, 404 for unknown or other teams' tickets. Related tickets (3 s) must not hold up the rest of the page.
