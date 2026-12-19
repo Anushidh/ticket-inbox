@@ -1,5 +1,5 @@
 import { Suspense } from 'react'
-import { getTickets } from '@/lib/tickets'
+import { getTickets, getCurrentUser } from '@/lib/tickets'
 import { SearchBox } from '@/components/SearchBox'
 import { TicketTable } from '@/components/TicketTable'
 
@@ -19,6 +19,6 @@ export default function TicketsPage() {
 }
 
 async function TicketList() {
-  const page = await getTickets()
-  return <TicketTable tickets={page.items} />
+  const [page, user] = await Promise.all([getTickets(), getCurrentUser()])
+  return <TicketTable tickets={page.items} role={user.role} />
 }

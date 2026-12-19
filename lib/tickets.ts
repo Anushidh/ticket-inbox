@@ -1,6 +1,10 @@
 import { cacheLife, cacheTag } from 'next/cache'
 import { authenticatedApi } from './apiServer'
-import type { Category, TicketDetail, TicketPage } from './types'
+import type { Category, TicketDetail, TicketPage, User } from './types'
+
+export async function getCurrentUser(): Promise<User> {
+  return authenticatedApi<User>('/me')
+}
 
 export async function getTickets(filters: { status?: string; q?: string } = {}) {
   'use cache'
