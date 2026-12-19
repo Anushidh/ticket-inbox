@@ -13,6 +13,16 @@ Short answers. Refer to your own files.
 ## Questions
 
 1. Which components use `'use client'`, and why can't each run on the server?
+
+   - `TicketTable` (`components/TicketTable.tsx`): uses `useState` to track density preference and `useEffect` to read `localStorage`. Neither hook nor `localStorage` exists on the server.
+   - `StatusSelect` (`components/StatusSelect.tsx`): uses `useState` for the optimistic current value and `useTransition` to call the server action on change. `useTransition` and `onChange` event handlers require a live browser DOM.
+   - `SearchBox` (`components/SearchBox.tsx`): uses `useState` for the query and results, and `useEffect` with `AbortController` to fire and cancel fetches as the user types. `useEffect` and browser `fetch` with abort signals don't run on the server.
+   - `InboxBadge` (`components/InboxBadge.tsx`): uses `useState` and `useEffect` with `setInterval` to poll `/api/inbox-count` every 15 seconds. Intervals and DOM state have no server equivalent.
+   - `LoginForm` (`app/login/LoginForm.tsx`): uses `useActionState` to track the pending state and error returned by the login server action, and renders the submit button's disabled state. `useActionState` requires the React client runtime.
 2. Where do refreshed tokens get written to cookies, and why there?
+
+   In `lib/apiServer.ts`, inside `refreshAccessToken()`, after a successful `POST /auth/refresh` the new `access_token` and `refresh_token` are passed to `saveSession()` in `lib/session.ts`. `saveSession` calls `cookies().set()` from `next/headers`, which writes them as `httpOnly`, `sameSite: lax` cookies on the server response. This is the right place for two reasons. First, `lib/apiServer.ts` is `import 'server-only'` — it never runs in the browser, so the new tokens are written and replaced entirely server-side and are never visible to JavaScript on the page. Second, `cookies()` from `next/headers` can only be called in a Server Function or Route Handler; calling it from a client component or a plain module would throw. Writing the cookie here means the very next request the browser makes will carry the fresh token automatically, with no client-side coordination needed.
 3. Three requests get `token_expired` at the same moment. What does your code do, step by step?
+
+   All three requests call `authenticatedApi()` in `lib/apiServer.ts`. Each catches the `token_expired` `ApiError` and calls `refreshAccessToken()`. Inside that function the first caller finds `refreshPromise === null`, so it creates the refresh promise and assigns it to the module-level `refreshPromise` variable before returning it. The second and third callers arrive while the refresh is still in-flight, find `refreshPromise !== null`, and return the same existing promise — they do not start their own refresh. All three now await that one promise. When `/auth/refresh` responds, `saveSession()` writes the new token pair to cookies, the promise resolves with the new access token, and `.finally()` sets `refreshPromise` back to `null`. All three callers receive the same new access token and each retries its original API request with it. Only one refresh token is ever consumed, so the session stays alive.
 4. What didn't you finish, and what would you do next?
