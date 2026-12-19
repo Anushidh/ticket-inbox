@@ -1,4 +1,4 @@
-# Ticket Inbox — Next.js take-home
+# Ticket Inbox — Next.js task
 
 **Time:** about 2 hours. Stop when the time is up; good work on most parts beats rushed work on all of them.
 
