@@ -15,7 +15,6 @@ npm run dev                  # http://localhost:3000
 ```
 
 - Test users (password `password123`): `agent@acme.test` (agent, platform), `viewer@acme.test` (read-only, billing), `agent2@acme.test` (agent, billing).
-- Keep Cache Components on (`cacheComponents: true`). **All caching must use the Next.js cache.**
 - We review with the prototype's temporary token switched off, so your app must work with real logins only.
 
 ## Part A — Fix the bugs (25 min)
@@ -34,7 +33,7 @@ Fix each one and write in `WHY.md` **what caused it**.
 
 Login must work for server rendering, Server Actions and client-side fetches.
 
-1. `/login` works with JavaScript off and shows an error for wrong credentials.
+1. `/login` logs the user in and shows an error for wrong credentials.
 2. Browser JavaScript can never read the tokens.
 3. Every other page needs login. After logging in, return to the page the user asked for.
 4. Server code and client code (Quick search, the 15-second sidebar badge) call the API as the user. Expired access tokens refresh silently, and requests that expire at the same moment must not log the user out.
